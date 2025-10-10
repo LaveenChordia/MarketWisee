@@ -5,26 +5,146 @@ It features a **Flask + Zerodha API backend** and a **static HTML/Tailwind CSS +
 
 ---
 
-## 🚀 Features
+🚀 Features
+🧠 Backend (Flask + Zerodha + ML/NLP)
 
-### 🧠 **Backend** (Flask + Zerodha)
-- `/predict` — Predict stock movement for selected tickers using price features + news sentiment.
-- `/prices` — Fetch real-time or historical stock prices from Zerodha (fallback to Yahoo).
-- `/scenario_news_eventstudy` — Run event studies to simulate how certain scenarios (e.g. mergers, strikes) impacted stock prices historically.
-- `/news` (internal) — Aggregates Google + Bing News RSS for sentiment analysis.
-- Supports:
-  - Zerodha historical data (using KiteConnect)
-  - Yahoo Finance, Stooq, AlphaVantage, Binance (as fallbacks)
-  - FinBERT or VADER sentiment analysis
-- CORS-enabled for local development with the frontend.
+The backend is a Flask server that powers all predictions, price fetching, sentiment analysis, and scenario simulations. It’s designed to work primarily with Zerodha’s Kite API, with intelligent fallbacks to Yahoo Finance and others.
 
-### 🌐 **Frontend**
-- Built using **HTML + Tailwind CSS + vanilla JS**.
-- **Landing Page** (`landing.html`) — Clean entry point with CTA.
-- **Home Page** (`home.html`) — Stock selector + real-time price display + prediction.
-- **Prediction Page** (`predict.html`) — Detailed model explanation, KPIs, signals, divergence flags, and chart.
-- **What If? Page** (`whatif.html`) — Scenario simulations using `/scenario_news_eventstudy`.
-- **About Us Page** (`aboutus.html`) — Mission, methodology, and contact.
+🧭 Key Endpoints
+
+/predict
+
+Takes a ticker and predicts short-term price movement (e.g., 1-day horizon).
+
+Combines price-based technical indicators (e.g., RSI, EMA ratio, z-scores) with news sentiment features built using FinBERT or VADER.
+
+Trains lightweight models on the fly using recent historical data (default 360-day lookback).
+
+Returns:
+
+Model prediction (Up/Down)
+
+Probability of upward move
+
+Backtest accuracy on historical data
+
+Latest signal values
+
+Narrative summary generated from recent news headlines
+
+/prices
+
+Returns recent or historical price data for a given ticker.
+
+Supports Zerodha as the primary data provider, and automatically falls back to Yahoo Finance if Zerodha fails.
+
+Used by the frontend to display real-time stock price and populate charts.
+
+/scenario_news_eventstudy
+
+Runs an event study using historical news data to simulate what typically happens to a stock when a certain scenario occurs (e.g., “merger”, “strike”, “regulatory action”).
+
+Detects scenario-related event dates by scanning historical headlines for keywords and patterns.
+
+Computes Cumulative Abnormal Returns (CAR) relative to a benchmark (NSE index), over a configurable event window (default: [-5, 10] days).
+
+Returns CAR statistics, prediction direction, and example past event dates.
+
+/news (internal)
+
+Collects and aggregates recent news for tickers using Google News + Bing RSS feeds.
+
+Feeds into sentiment analysis and scenario detection pipelines.
+
+🧰 Additional Backend Capabilities
+
+Uses KiteConnect API for Zerodha data.
+
+Falls back to Yahoo Finance, Stooq, AlphaVantage, and Binance for resilience.
+
+FinBERT / VADER sentiment models extract bullish vs bearish sentiment from headlines.
+
+Event detection identifies relevant scenario occurrences over historical time windows.
+
+CORS is enabled for local development (http://localhost:5500), making it easy to work with a separate frontend.
+
+🌐 Frontend (HTML + Tailwind CSS + Vanilla JS)
+
+The frontend is a lightweight static web interface built with HTML, Tailwind CSS, and vanilla JavaScript. It connects to the backend to display live data, predictions, explanations, and scenario analysis.
+
+📄 Pages
+
+🏠 Landing Page (landing.html)
+
+Simple, responsive entry point with branding and navigation.
+
+📊 Home Page (home.html)
+
+Lets the user select a stock from a dropdown.
+
+Displays the real-time stock price fetched via /prices.
+
+Allows users to generate short-term predictions using /predict.
+
+Includes a “View Detailed Description” button to navigate to the detailed prediction page with the selected stock.
+
+🔍 Prediction Page (predict.html)
+
+Displays detailed model output for the selected ticker:
+
+Latest prediction & probability
+
+Backtest accuracy
+
+Technical signals (RSI, EMA ratio, z-ret, news sentiment metrics)
+
+Divergence flags over recent periods
+
+Narrative summary of recent news
+
+Also fetches live price data to display current stock value at the top.
+
+🧠 What If? Page (whatif.html)
+
+A unique feature that lets users simulate hypothetical scenarios for a chosen stock.
+
+Scenarios supported:
+
+Merger
+
+Regulatory action
+
+Strikes or labor unrest
+
+Fires, floods, earthquakes (physical disruptions)
+
+When you select a stock and scenario and click “Simulate Impact”:
+
+It sends a request to /scenario_news_eventstudy.
+
+The backend scans historical news for similar scenarios for that stock.
+
+It identifies past event dates, runs an event study around those dates, and calculates CAR statistics.
+
+The frontend then displays:
+
+Prediction (e.g., “DOWN (63.0%)”) — based on CAR direction and distribution
+
+CAR Mean & Median — typical average returns after the scenario
+
+Positive Fraction — % of events with positive CAR
+
+P5 / P95 bands — showing pessimistic and optimistic bounds
+
+Example historical event dates detected
+
+Essentially, this feature answers:
+
+“What typically happens to this stock if this kind of scenario occurs?”
+
+ℹ️ About Us Page (aboutus.html)
+
+Explains the project goals, data sources, methodology, and team information.
 
 ---
 
@@ -47,6 +167,8 @@ FAST_MODE=1
 3️⃣ Run the Flask backend
 python app_3.py
 
+
+--- 
 
 🌐 Frontend Setup
 1️⃣ Start a simple local server
