@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>What If?</title>
+  <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#53d22d",
+            "background-light": "#f6f8f6",
+            "background-dark": "#152012",
+          },
+          fontFamily: { display: ["Manrope"] },
+          borderRadius: {
+            DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px",
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
+  <div class="flex min-h-screen w-full flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b border-primary/20 bg-background-light px-4 dark:border-primary/30 dark:bg-background-dark sm:px-6 lg:px-8">
+      <div class="flex items-center gap-6">
+        <a class="flex items-center gap-2 text-slate-800 dark:text-white" href="home.html">
+          <!-- Place your logo file in ./assets/logo.png (or adjust path below) -->
+          <img src="logo.png" alt="Market Wise Logo" class="h-8 w-8 object-contain" />
+          <span class="text-lg font-bold">Market Wise</span>
+        </a>
+        <nav class="hidden items-center gap-6 text-sm font-medium lg:flex">
+          <a class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" href="home.html">Home</a>
+          <a class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" href="predict.html">Predictions</a>
+          <a class="text-slate-900 dark:text-white font-semibold" href="whatif.html">What If?</a>
+          <a class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" href="aboutus.html">About Us</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="h-9 w-9 rounded-full bg-cover bg-center" style='background-image:url("assets/logo.png")'></div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1">
+      <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">‘What If’ Scenario Analysis</h1>
+          <p class="mt-2 text-base text-slate-600 dark:text-slate-400">Explore potential impacts of various scenarios on Indian stocks, using historical news event studies.</p>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Runner -->
+          <div class="rounded-lg border border-primary/20 bg-white p-6 dark:border-primary/30 dark:bg-slate-900/50">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Run a New Simulation</h2>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Pick a scenario and stock, then simulate the typical impact from historical analogs.</p>
+
+            <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-3">
+              <!-- Scenario -->
+              <div>
+                <label class="block text-sm font-medium leading-6 text-slate-900 dark:text-white" for="scenario-select">Scenario</label>
+                <div class="mt-2">
+                  <select id="scenario-select" class="block w-full rounded border-0 bg-white py-2 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-slate-800 dark:text-white dark:ring-slate-700">
+                    <option>Merger</option>
+                    <option>Regulatory</option>
+                    <option>Strike</option>
+                    <option>Fire</option>
+                    <option>Flood</option>
+                    <option>Earthquake</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Stock -->
+              <div>
+                <label class="block text-sm font-medium leading-6 text-slate-900 dark:text-white" for="stock-select">Stock</label>
+                <div class="mt-2">
+                  <select id="stock-select" class="block w-full rounded border-0 bg-white py-2 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-slate-800 dark:text-white dark:ring-slate-700">
+                    <option>Reliance Industries</option>
+                    <option>Tata Consultancy Services</option>
+                    <option>HDFC Bank</option>
+                    <option>Infosys</option>
+                    <option>ICICI Bank</option>
+                    <option>State Bank of India</option>
+                    <option>Wipro</option>
+                    <option>ITC Ltd.</option>
+                    <option>Bajaj Finance</option>
+                    <option>Larsen & Toubro</option>
+                    <option>Hindustan Unilever</option>
+                    <option>Bharti Airtel</option>
+                    <option>LIC</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Time frame (UI only; lookback is fixed in body below) -->
+              <div>
+                <label class="block text-sm font-medium leading-6 text-slate-900 dark:text-white" for="timeframe-select">Time frame</label>
+                <div class="mt-2">
+                  <select id="timeframe-select" class="block w-full rounded border-0 bg-white py-2 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-slate-800 dark:text-white dark:ring-slate-700">
+                    <option>1 Year</option>
+                    <option>6 Months</option>
+                    <option>1 Month</option>
+                    <option>1 Week</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3">
+              <button id="run-btn" type="button" class="rounded bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                Simulate Impact
+              </button>
+              <span id="run-status" class="text-sm text-slate-500"></span>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="rounded-lg border border-dashed border-slate-300 bg-transparent p-8 dark:border-slate-700">
+            <div id="results-empty" class="text-center">
+              <h3 class="text-lg font-medium text-slate-900 dark:text-white">Simulation Results</h3>
+              <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Results for your selected scenario will appear here.</p>
+            </div>
+
+            <div id="results" class="mt-6 hidden">
+              <div class="flex flex-col gap-2">
+                <h4 class="text-base font-bold text-slate-800 dark:text-slate-200">Impact on
+                  <span class="text-primary" id="res-company">—</span>
+                </h4>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                  Scenario:
+                  <span class="font-medium" id="res-scenario">—</span>
+                  | Window:
+                  <span class="font-medium" id="res-window">[-5, 10]</span>
+                  | Events detected:
+                  <span class="font-medium" id="res-n">0</span>
+                </p>
+              </div>
+
+              <!-- KPI strip -->
+              <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mt-4">
+                <div class="p-4 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center">
+                  <p class="text-xs text-slate-500">Prediction</p>
+                  <p id="kpi-pred" class="text-xl font-bold">—</p>
+                </div>
+                <div class="p-4 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center">
+                  <p class="text-xs text-slate-500">CAR Mean</p>
+                  <p id="kpi-mean" class="text-xl font-bold">—</p>
+                </div>
+                <div class="p-4 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center">
+                  <p class="text-xs text-slate-500">CAR Median</p>
+                  <p id="kpi-median" class="text-xl font-bold">—</p>
+                </div>
+                <div class="p-4 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center">
+                  <p class="text-xs text-slate-500">Pos. Fraction</p>
+                  <p id="kpi-posfrac" class="text-xl font-bold">—</p>
+                </div>
+                <div class="p-4 rounded-lg bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center">
+                  <p class="text-xs text-slate-500">P5 / P95</p>
+                  <p id="kpi-pbands" class="text-xl font-bold">—</p>
+                </div>
+              </div>
+
+              <!-- Example event dates -->
+              <div class="mt-6">
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Example historical event dates</p>
+                <ul id="res-example-dates" class="mt-2 list-disc pl-5 text-sm text-slate-700 dark:text-slate-300"></ul>
+              </div>
+            </div>
+
+            <!-- Error -->
+            <div id="results-error" class="mt-6 hidden">
+              <div class="rounded-md border border-red-300 bg-red-50 p-4 text-red-700 dark:border-red-800 dark:bg-red-950/40 dark:text-red-300">
+                <p id="err-text" class="text-sm"></p>
+              </div>
+            </div>
+          </div>
+        </div> <!-- /space-y-8 -->
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:5000"; // adjust if needed
+
+    // Map scenario display -> API key
+    const SCENARIO_KEY = {
+      "Merger": "merger",
+      "Regulatory": "regulatory",
+      "Strike": "strike",
+      "Fire": "fire",
+      "Flood": "flood",
+      "Earthquake": "earthquake",
+    };
+
+    // Pretty name -> NSE ticker (.NS)
+    const NAME_TO_TICKER = {
+      "Reliance Industries": "RELIANCE.NS",
+      "Tata Consultancy Services": "TCS.NS",
+      "HDFC Bank": "HDFCBANK.NS",
+      "Infosys": "INFY.NS",
+      "ICICI Bank": "ICICIBANK.NS",
+      "State Bank of India": "SBIN.NS",
+      "Wipro": "WIPRO.NS",
+      "ITC Ltd.": "ITC.NS",
+      "Bajaj Finance": "BAJFINANCE.NS",
+      "Larsen & Toubro": "LT.NS",
+      "Hindustan Unilever": "HINDUNILVR.NS",
+      "Bharti Airtel": "BHARTIARTL.NS",
+      "LIC": "LICI.NS"
+    };
+
+    // Elements
+    const elScenario = document.getElementById("scenario-select");
+    const elStock = document.getElementById("stock-select");
+    const elTime = document.getElementById("timeframe-select");
+    const elRun = document.getElementById("run-btn");
+    const elStatus = document.getElementById("run-status");
+
+    const elEmpty = document.getElementById("results-empty");
+    const elResults = document.getElementById("results");
+    const elError = document.getElementById("results-error");
+    const elErrText = document.getElementById("err-text");
+
+    // Result fields
+    const resCompany = document.getElementById("res-company");
+    const resScenario = document.getElementById("res-scenario");
+    const resWindow = document.getElementById("res-window");
+    const resN = document.getElementById("res-n");
+
+    const kpiPred = document.getElementById("kpi-pred");
+    const kpiMean = document.getElementById("kpi-mean");
+    const kpiMedian = document.getElementById("kpi-median");
+    const kpiPosFrac = document.getElementById("kpi-posfrac");
+    const kpiPbands = document.getElementById("kpi-pbands");
+
+    const resExampleDates = document.getElementById("res-example-dates");
+
+    // ---- Formatting helpers
+    function fmtPct(x, digits = 2) {
+      if (x === null || x === undefined || isNaN(Number(x))) return "—";
+      return (Number(x) * 100).toFixed(digits) + "%";
+    }
+    function fmtNum(x, digits = 5) {
+      if (x === null || x === undefined || isNaN(Number(x))) return "—";
+      return Number(x).toFixed(digits);
+    }
+
+    // ---- Normalize prediction to a friendly string
+    // UPDATED: Prefer final_prediction and return ONLY the label (no %)
+    function normalizePrediction(pred) {
+      if (pred == null) return "—";
+      try {
+        if (typeof pred === "string") return pred.toUpperCase();
+
+        // NEW: if the API provided a final_prediction field, show JUST that.
+        const finalPred =
+          pred.final_prediction ??
+          pred.finalPrediction ??
+          pred.final ??
+          null;
+        if (finalPred) return String(finalPred).toUpperCase();
+
+        // Fallbacks (label/direction/etc.), still ONLY label with no confidence appended
+        const label =
+          pred.label ??
+          pred.direction ??
+          pred.decision ??
+          pred.prediction ??
+          "";
+        return (String(label || "").toUpperCase() || "—");
+      } catch {
+        return "—";
+      }
+    }
+
+    function showError(msg) {
+      elErrText.textContent = msg || "Something went wrong.";
+      elError.classList.remove("hidden");
+      elResults.classList.add("hidden");
+      elEmpty.classList.add("hidden");
+      elStatus.textContent = "";
+    }
+
+    function showResults() {
+      elError.classList.add("hidden");
+      elEmpty.classList.add("hidden");
+      elResults.classList.remove("hidden");
+    }
+
+    async function runSimulation() {
+      const scenarioDisp = elScenario.value;
+      const scenarioKey = SCENARIO_KEY[scenarioDisp] || scenarioDisp.toLowerCase();
+      const stockName = elStock.value;
+      const ticker = NAME_TO_TICKER[stockName];
+
+      if (!ticker) {
+        showError("Unknown ticker for selected stock.");
+        return;
+      }
+
+      // You can make timeframe influence lookback if desired; for now we keep a 10-year lookback.
+      const lookback_days = 3650;
+      const body = {
+        prompt: `What happens to ${stockName} (${ticker}) share price if there is a ${scenarioKey}?`,
+        ticker,
+        scenario: scenarioKey,
+        horizon: "1d",
+        event_window: [-5, 10],
+        lookback_days,
+        max_events: 30
+      };
+
+      elStatus.textContent = "Running…";
+      elRun.disabled = true;
+
+      try {
+        const res = await fetch(`${API_BASE}/scenario_news_eventstudy`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+
+        if (!res.ok) {
+          const t = await res.text().catch(() => "");
+          throw new Error(`HTTP ${res.status} ${t.slice(0, 200)}`);
+        }
+
+        const json = await res.json();
+
+        // Header
+        resCompany.textContent = stockName;
+        resScenario.textContent = scenarioDisp;
+        resWindow.textContent = `[${(json.event_window||[-5,10])[0]}, ${(json.event_window||[-5,10])[1]}]`;
+        resN.textContent = json.detected_event_count ?? 0;
+
+        // KPIs
+        const cs = json.car_summary || {};
+        kpiPred.textContent = normalizePrediction(json.prediction);
+        // If you'd rather show CAR mean/median as percentages, use fmtPct instead of fmtNum:
+        // kpiMean.textContent = fmtPct(cs.car_mean, 2);
+        // kpiMedian.textContent = fmtPct(cs.car_median, 2);
+        kpiMean.textContent = fmtNum(cs.car_mean, 5);
+        kpiMedian.textContent = fmtNum(cs.car_median, 5);
+        kpiPosFrac.textContent = fmtPct(cs.car_pos_frac, 1);
+        kpiPbands.textContent = `${fmtNum(cs.car_p5, 5)} / ${fmtNum(cs.car_p95, 5)}`;
+
+        // Example dates
+        resExampleDates.innerHTML = "";
+        (json.example_event_dates || []).forEach(d => {
+          const li = document.createElement("li");
+          li.textContent = d;
+          resExampleDates.appendChild(li);
+        });
+
+        showResults();
+      } catch (e) {
+        console.error(e);
+        showError(e.message);
+      } finally {
+        elRun.disabled = false;
+        elStatus.textContent = "";
+      }
+    }
+
+    document.getElementById("run-btn").addEventListener("click", runSimulation);
+  </script>
+</body>
+</html>

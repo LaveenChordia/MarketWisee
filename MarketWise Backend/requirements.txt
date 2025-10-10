@@ -1,0 +1,12 @@
+Flask==3.0.3
+numpy>=2.0,<3
+pandas==2.2.*
+scikit-learn==1.5.2
+nltk==3.9.1
+requests==2.32.3
+yfinance==0.2.43
+peewee>=3.16.2
+transformers>=4.45.0
+tokenizers>=0.20.2
+torch>=2.4.0
+python-dateutil==2.9.0.post0

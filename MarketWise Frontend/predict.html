@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stock Prediction Analysis</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#53d22d",
+            "background-light": "#f6f8f6",
+            "background-dark": "#152012",
+          },
+          fontFamily: { "display": ["Manrope"] },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .faint { color: #8a8f98 }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+  <div class="flex flex-col min-h-screen">
+    <header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-b border-primary/20 dark:border-primary/30">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center gap-8">
+            <a class="flex items-center gap-2 text-gray-900 dark:text-white" href="home.html">
+              <img src="logo.png" alt="Market Wise Logo" class="h-8 w-8 object-contain" />
+              <h1 class="text-xl font-bold">Market Wise</h1>
+            </a>
+            <nav class="hidden md:flex items-center gap-6">
+              <a class="text-sm font-medium hover:text-primary transition-colors" href="home.html">Home</a>
+              <a class="text-sm font-medium hover:text-primary transition-colors" href="predict.html">Predictions</a>
+              <a class="text-sm font-medium hover:text-primary transition-colors" href="whatif.html">What If?</a>
+              <a class="text-sm font-medium hover:text-primary transition-colors" href="aboutus.html">About Us</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="max-w-5xl mx-auto space-y-10">
+        <!-- Dynamic title + ticker -->
+        <div>
+          <h2 id="page-title" class="text-3xl font-bold text-gray-900 dark:text-white mb-1">
+            Prediction Analysis
+          </h2>
+          <p id="ticker-line" class="faint mb-2"></p>
+          <p id="updated-line" class="text-sm faint"></p>
+        </div>
+
+        <!-- KPI strip -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+            <p class="text-xs faint">Current Price</p>
+            <p id="kpi-price" class="text-2xl font-bold text-primary">—</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900/60 p-4 rounded-xl border text-center border-slate-200 dark:border-slate-800">
+            <p class="text-xs faint">Prediction</p>
+            <p id="kpi-direction" class="text-2xl font-bold">—</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900/60 p-4 rounded-xl border text-center border-slate-200 dark:border-slate-800">
+            <p class="text-xs faint">P(up)</p>
+            <p id="kpi-proba" class="text-2xl font-bold">—</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900/60 p-4 rounded-xl border text-center border-slate-200 dark:border-slate-800">
+            <p class="text-xs faint">Backtest Acc.</p>
+            <p id="kpi-acc" class="text-2xl font-bold">—</p>
+          </div>
+        </div>
+
+        <!-- Narrative + signals -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white dark:bg-slate-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+            <h3 class="text-xl font-bold mb-2">Model Narrative</h3>
+            <p id="narrative" class="text-gray-700 dark:text-gray-200">—</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+            <h3 class="text-xl font-bold mb-3">Signals</h3>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between"><span>RSI(14)</span><span id="sig-rsi">—</span></div>
+              <div class="flex justify-between"><span>EMA Ratio</span><span id="sig-ema">—</span></div>
+              <div class="flex justify-between"><span>zRet(20)</span><span id="sig-zret">—</span></div>
+              <div class="flex justify-between"><span>News Bull</span><span id="sig-bull">—</span></div>
+              <div class="flex justify-between"><span>News Bear</span><span id="sig-bear">—</span></div>
+              <div class="flex justify-between"><span>News Count</span><span id="sig-ncount">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent divergence -->
+        <div class="bg-white dark:bg-slate-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+          <h3 class="text-xl font-bold mb-3">Recent Divergence Flags</h3>
+          <div id="divergence-list" class="text-sm text-gray-700 dark:text-gray-300 space-y-1">—</div>
+        </div>
+
+        <!-- Price chart (placeholder demo) -->
+        <div>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Predicted Price Movement</h3>
+          <div class="bg-white p-4 rounded-xl dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
+            <div class="w-full h-64">
+              <canvas id="predictionChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <a href="home.html" class="inline-block mt-2 px-4 py-2 bg-primary text-white rounded-lg">Back to Home</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-background-light dark:bg-background-dark border-t border-primary/20 dark:border-primary/30">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+        <p>© 2025 Market Wise. All rights reserved.</p>
+        <p class="mt-1">Disclaimer: Stock market predictions are subject to market risks. Please consult with a financial advisor before investing.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:5000"; // change if needed
+
+    // --- Read params from URL: support both `stock` and optional `ticker`
+    const params = new URLSearchParams(window.location.search);
+    const stockNameParam = params.get('stock') || '';
+    const tickerParam = params.get('ticker') || '';
+
+    // Map Pretty Name -> NSE ticker (fallback if no `ticker` param is provided)
+    const NAME_TO_TICKER = {
+      'Reliance Industries': 'RELIANCE.NS',
+      'Tata Consultancy Services': 'TCS.NS',
+      'HDFC Bank': 'HDFCBANK.NS',
+      'Infosys': 'INFY.NS',
+      'ICICI Bank': 'ICICIBANK.NS',
+      'State Bank of India': 'SBIN.NS',
+      'Wipro': 'WIPRO.NS',
+      'ITC Ltd.': 'ITC.NS',
+      'Bajaj Finance': 'BAJFINANCE.NS',
+      'Larsen & Toubro': 'LT.NS'
+    };
+
+    const displayName = stockNameParam || 'Selected Stock';
+    const ticker = tickerParam || NAME_TO_TICKER[displayName] || '';
+
+    // --- Set header texts early
+    document.getElementById('page-title').textContent = `Prediction Analysis for ${displayName}`;
+    document.getElementById('ticker-line').textContent = ticker ? `NSE: ${ticker.replace('.NS', '')}` : '';
+
+    // --- Helpers
+    function fmtINR(x) {
+      try {
+        return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(Number(x));
+      } catch { return String(x); }
+    }
+
+    function extractLatestPriceFromPrices(json) {
+      // Your /prices returns: { ticker, interval, rows, tail:[{ts, Open, High, Low, Close, ...}, ...] }
+      if (json && Array.isArray(json.tail) && json.tail.length) {
+        const last = json.tail[json.tail.length - 1];
+        const keys = ['Close', 'close', 'Adj Close', 'AdjClose', 'ltp', 'last_price', 'price'];
+        for (const k of keys) {
+          const v = last?.[k];
+          if (v != null && !isNaN(Number(v))) return Number(v);
+        }
+      }
+      // Fallbacks if backend shape differs
+      if (json && typeof json === 'object' && json.last_price != null) {
+        const v = Number(json.last_price); if (!isNaN(v)) return v;
+      }
+      return null;
+    }
+
+    async function apiGET(url) {
+      const res = await fetch(url);
+      if (!res.ok) {
+        const t = await res.text().catch(() => '');
+        throw new Error(`${url} -> HTTP ${res.status} ${t.slice(0, 180)}`);
+      }
+      return res.json();
+    }
+
+    async function loadPricesAndPrediction() {
+      if (!ticker) {
+        document.getElementById('narrative').textContent = 'No ticker provided.';
+        return;
+      }
+
+      // Build endpoints
+      const pricesURL = `${API_BASE}/prices?` + new URLSearchParams({
+        ticker, interval: '1d', lookback_days: '365', provider: 'zerodha'
+      }).toString();
+
+      const predictURL = `${API_BASE}/predict?` + new URLSearchParams({
+        ticker, horizon: '1d', lookback_days: '360', news_limit: '30', provider: 'zerodha'
+      }).toString();
+
+      try {
+        // Fetch in parallel
+        const [pricesJson, predJson] = await Promise.all([
+          apiGET(pricesURL), apiGET(predictURL)
+        ]);
+
+        // --- Fill KPIs from /prices
+        const latest = extractLatestPriceFromPrices(pricesJson);
+        document.getElementById('kpi-price').textContent = (latest != null) ? fmtINR(latest) : '—';
+
+        // --- Fill KPIs from /predict
+        document.getElementById('kpi-direction').textContent = predJson.prediction ?? '—';
+        document.getElementById('kpi-proba').textContent = (predJson.proba_up != null) ? (predJson.proba_up * 100).toFixed(1) + '%' : '—';
+        document.getElementById('kpi-acc').textContent = (predJson.backtest_accuracy != null) ? (predJson.backtest_accuracy * 100).toFixed(1) + '%' : '—';
+
+        // --- Narrative + signals
+        document.getElementById('narrative').textContent = (predJson.explanation && predJson.explanation.narrative) || '—';
+        const s = (predJson.explanation && predJson.explanation.signals) || {};
+        document.getElementById('sig-rsi').textContent   = (s.rsi14 ?? '—');
+        document.getElementById('sig-ema').textContent   = (s.ema_ratio ?? '—');
+        document.getElementById('sig-zret').textContent  = (s.zret20 ?? '—');
+        document.getElementById('sig-bull').textContent  = (s.news_bull_mean ?? '—');
+        document.getElementById('sig-bear').textContent  = (s.news_bear_mean ?? '—');
+        document.getElementById('sig-ncount').textContent= (s.news_count ?? '—');
+
+        // --- Divergence list
+        const divWrap = document.getElementById('divergence-list');
+        const rows = (predJson.divergence && predJson.divergence.recent) || [];
+        if (!rows.length) {
+          divWrap.textContent = '—';
+        } else {
+          divWrap.innerHTML = '';
+          rows.slice(-12).forEach(r => {
+            const p = document.createElement('p');
+            const ts = r.ts ? new Date(r.ts).toLocaleString() : '';
+            const score = (r.divergence_score ?? r.score);
+            const scoreTxt = (typeof score === 'number') ? score.toFixed(3) : (score ?? '');
+            p.textContent = `${ts} · score=${scoreTxt}`;
+            divWrap.appendChild(p);
+          });
+        }
+
+        // --- Title helpers
+        const updated = new Date();
+        document.getElementById('updated-line').textContent = `Last updated: ${updated.toLocaleString()}`;
+
+        // --- Tiny demo chart (static)
+        const ctx = document.getElementById('predictionChart').getContext('2d');
+        const demoData = {
+          labels: Array.from({length: 10}, (_, i) => `T+${i+1}`),
+          datasets: [{
+            label: 'Relative Move (demo)',
+            data: Array.from({length: 10}, () => (Math.random() - 0.4) * 2),
+            borderColor: 'rgb(83, 210, 45)',
+            backgroundColor: 'rgba(83, 210, 45, 0.25)',
+            pointRadius: 2,
+          }]
+        };
+        new Chart(ctx, { type: 'line', data: demoData, options: { responsive: true, maintainAspectRatio: false }});
+      } catch (e) {
+        console.error(e);
+        document.getElementById('narrative').textContent = `Failed to load data: ${e.message}`;
+      }
+    }
+
+    // Kickoff
+    loadPricesAndPrediction();
+
+    // Optional: if you want Home to pass the ticker explicitly, navigate like:
+    // predict.html?stock=<PrettyName>&ticker=<NSE_TICKER_DOT_NS>
+    // This page already supports both.
+  </script>
+</body>
+</html>

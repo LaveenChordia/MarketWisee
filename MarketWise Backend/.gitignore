@@ -1,0 +1,33 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.log
+*.db
+
+# --- Virtual environments ---
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+
+# --- Environment variables ---
+.env
+*.env
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+
+# --- Cache ---
+*.cache
+.cache/
+.pytest_cache/
+instance/
+
+# --- Editors ---
+.vscode/
+.idea/
