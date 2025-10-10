@@ -187,10 +187,10 @@ http://127.0.0.1:5500
 
 Authors
 
-Atharva Arjunwadkar
-Laveen Chordia
-Shankar Ramavat
-Devashish Dhope
+##Atharva Arjunwadkar
+##Laveen Chordia
+##Shankar Ramavat
+##Devashish Dhope
 
 Team Techtonic — Fusion Hackathon 2025
 
