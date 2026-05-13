@@ -1,163 +1,107 @@
-# 📈 Market Wise — AI-Powered Indian Stock Prediction Platform
+<div align="center">
+  <h1>📈 MarketWise 🧠</h1>
+  <p><strong>Intelligent Stock Analysis & Prediction Engine</strong></p>
+</div>
 
-**Market Wise** is a full-stack platform that predicts and visualizes Indian stock market movements using **real-time prices**, **historical data**, **news sentiment**, and **scenario event studies**.  
+<br />
 
-It features a **Flask + Zerodha API backend** and a **static HTML/Tailwind CSS + JavaScript frontend**, built for speed, resilience, and insight.
+**MarketWise** is an advanced, full-stack application that integrates **Zerodha Kite**, **Yahoo Finance**, and **News Sentiment Analysis** with a **Machine Learning model** to analyze, visualize, and predict stock trends. 
 
----
-
-## 🚀 Features
-
-### 🧠 Backend (Flask + Zerodha + ML/NLP)
-The backend powers predictions, sentiment analysis, price fetching, and scenario simulations. It’s built around Zerodha’s Kite API with intelligent fallbacks to Yahoo Finance and others.
-
-#### 🔑 Key Endpoints
-
-- **`/predict`**
-  - Takes a ticker and predicts short-term price movement (1-day horizon).
-  - Combines technical indicators (e.g., RSI, EMA ratio, z-scores) with news sentiment (FinBERT/VADER).
-  - Trains lightweight models on the fly using a 360-day lookback.
-  - **Returns:**  
-    - Predicted direction (Up/Down)  
-    - Probability of upward move  
-    - Backtest accuracy  
-    - Latest signal values  
-    - Narrative summary from recent news headlines
-
-- **`/prices`**
-  - Returns recent or historical price data for a given ticker.  
-  - Uses Zerodha as the primary source, with automatic fallback to Yahoo Finance.  
-  - Powers the live price charts in the frontend.
-
-- **`/scenario_news_eventstudy`**
-  - Runs an **event study** using historical news data to simulate what typically happens when specific scenarios occur (e.g., mergers, strikes, regulatory actions).
-  - Scans historical headlines for scenario keywords.
-  - Computes **Cumulative Abnormal Returns (CAR)** relative to NSE indices over an event window (default: [-5, 10] days).
-  - **Returns:**  
-    - CAR statistics  
-    - Predicted direction  
-    - Positive/negative fractions  
-    - Example past event dates
-
-- **`/news`** *(Internal)*  
-  - Aggregates recent news from Google News and Bing RSS.  
-  - Feeds sentiment and scenario detection pipelines.
-
-#### 🧰 Additional Capabilities
-- Zerodha KiteConnect API integration  
-- Fallbacks: Yahoo Finance, Stooq, AlphaVantage, Binance  
-- FinBERT / VADER sentiment analysis  
-- Event detection for scenario tagging  
-- CORS enabled for `http://localhost:5500` during development
+Designed for traders and quantitative analysts, MarketWise provides a seamless fusion of live market data, AI-driven sentiment extraction, and robust feature engineering to help you make informed trading decisions.
 
 ---
 
-## 🌐 Frontend (HTML + Tailwind CSS + Vanilla JS)
-The frontend is a **lightweight static web interface** that connects to the backend to display live data, predictions, explanations, and scenario simulations.
+## 🚀 Key Features
 
-### 📄 Pages
-
-- 🏠 **Landing Page** (`landing.html`)  
-  Clean, responsive entry point with branding and navigation.
-
-- 📊 **Home Page** (`home.html`)  
-  - Select a stock from a dropdown.  
-  - View real-time stock prices via `/prices`.  
-  - Generate short-term predictions via `/predict`.  
-  - “View Detailed Description” navigates to the detailed prediction page.
-
-- 🔍 **Prediction Page** (`predict.html`)  
-  - Shows model output for the selected ticker:  
-    - Latest prediction & probability  
-    - Backtest accuracy  
-    - Technical indicators & sentiment metrics  
-    - Divergence flags and narrative summaries  
-  - Displays current stock value at the top.
-
-- 🧠 **What If? Page** (`whatif.html`)  
-  Simulate hypothetical scenarios such as:  
-  - Merger  
-  - Regulatory Action  
-  - Strikes / Labor Unrest  
-  - Fires, Floods, Earthquakes  
-
-  The backend identifies historical scenario occurrences, runs event studies, and returns CAR statistics. The frontend displays:
-  - Predicted direction (e.g., “DOWN (63.0%)”)  
-  - CAR Mean & Median  
-  - Positive Fraction (%)  
-  - P5 / P95 CAR bands  
-  - Example historical events
-
-  ✨ **This answers:** *“What typically happens to this stock if this kind of scenario occurs?”*
-
-- ℹ️ **About Us Page** (`aboutus.html`)  
-  Explains the project goals, data sources, methodology, and team information.
+- ✅ **Historical & Live Data:** Fetches reliable market data via Zerodha KiteConnect and Yahoo Finance.
+- 🧠 **Machine Learning Predictions:** Employs a sophisticated `RandomForestClassifier` combined with `CalibratedClassifierCV` to forecast price directions.
+- 📰 **News Sentiment Analysis:** Utilizes state-of-the-art NLP (`FinBERT` with `VADER` fallback) to analyze real-time financial news sentiment and its impact on the market.
+- 🛰️ **Divergence Radar:** Automatically detects critical divergences between price actions and market sentiment.
+- 🔴 **Live WS Subscription:** Subscribe to live tick data from Zerodha for real-time tracking.
+- 🌐 **Interactive Dashboard:** Beautiful, responsive frontend providing visual insights, "What-If" scenarios, and prediction interfaces.
+- 🔌 **RESTful API Backend:** Powerful Flask-based API for custom frontend dashboards or Postman testing.
 
 ---
 
-## 🧭 Project Structure
+## 🧰 Tech Stack
 
+### Frontend
+- **HTML5, CSS3, Vanilla JavaScript**
+- Modern UI with dynamic visualizations and "What-If" scenario simulations.
+
+### Backend
+- **Core:** Python 3.10+, Flask
+- **Data & ML:** `scikit-learn`, `pandas`, `numpy`, `scipy`
+- **NLP:** `transformers` (FinBERT sentiment model), `nltk`
+- **Integrations:** `yfinance`, `Zerodha KiteConnect`, `NewsAPI` / Google News RSS
+
+---
+
+## 📂 Project Structure
+
+```text
 MarketWise/
-├── MarketWise Backend/
-│ ├── app_3.py
-│ ├── requirements.txt
-│ └── ...
-└── MarketWise Frontend/
-├── landing.html
-├── home.html
-├── predict.html
-├── whatif.html
-├── aboutus.html
-└── ...
-
+├── MarketWise Backend/        # Python Flask Application
+│   ├── app.py                 # Main Flask Server
+│   ├── requirements.txt       # Backend Dependencies
+│   └── ...                    # ML Models & Utilities
+└── MarketWise Frontend/       # User Interface
+    ├── index.html             # Landing Page
+    ├── home.html              # Main Dashboard
+    ├── predict.html           # ML Prediction Interface
+    └── whatif.html            # What-If Analysis Tool
+```
 
 ---
 
-## ⚙️ Backend Setup
+## 🧪 Installation & Setup
 
-1️⃣ **Install dependencies**
+### 1️⃣ Clone the Repository
+```bash
+git clone https://github.com/LaveenChordia/MarketWisee.git
+cd MarketWisee
+```
+
+### 2️⃣ Setup the Backend (Flask + ML)
+Open a terminal and navigate to the backend directory:
 ```bash
 cd "MarketWise Backend"
+
+# Create a virtual environment (Recommended)
 python -m venv venv
-source venv/bin/activate    # On Windows: venv\Scripts\activate
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
 
+# Start the Flask server (runs on port 5000 by default)
+python app.py
+```
+> **Note:** The first time you start the backend, it will download the FinBERT model (~400MB) which might take a few minutes depending on your internet connection.
 
-2️⃣ Configure .env
-
-ZERODHA_API_KEY=xxxx
-ZERODHA_API_SECRET=xxxx
-ZERODHA_ACCESS_TOKEN=xxxx
-FAST_MODE=1
-
-
-3️⃣ Run the Flask server
-
-python app_3.py
-
-🌐 Frontend Setup
-
-1️⃣ Start a local server
-
+### 3️⃣ Setup the Frontend
+Open a new terminal window/tab and navigate to the frontend directory:
+```bash
 cd "MarketWise Frontend"
-python -m http.server 5500
 
+# Start a simple HTTP server (runs on port 8000 by default)
+python -m http.server 8000
+```
 
-2️⃣ CORS Configuration
-The backend allows:
+### 4️⃣ Access the Application
+Open your web browser and visit:
+👉 **[http://localhost:8000/landing.html](http://localhost:8000/landing.html)**
 
-http://localhost:5500
+---
 
-http://127.0.0.1:5500
+## 📈 Usage Guide
 
-👨‍💻 Authors
+1. **Dashboard:** Start at the Home Dashboard to get an overview of the current market scenario, active stocks, and overall sentiment.
+2. **Predictive Analysis:** Navigate to the Predictions page. Input a stock ticker (e.g., `RELIANCE.NS`) to run the machine learning model and view the forecasted price direction.
+3. **What-If Simulations:** Use the "What-If" tool to simulate how certain external factors (like an interest rate hike or a sudden market crash) might affect your selected stock's sentiment and price.
 
-Atharva Arjunwadkar
+---
 
-Laveen Chordia
-
-Shankar Ramavat
-
-Devashish Dhope
-
-🏆 Team Techtonic — Fusion Hackathon 2025
+<div align="center">
+  <i>Developed with ❤️ for intelligent trading and analysis.</i>
+</div>
